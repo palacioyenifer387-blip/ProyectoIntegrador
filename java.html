@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        
+        
+        <div class="navbar">
+            <div class="logo">
+                <h1>Delirio de Cafe</h1>
+                <img src="logo/logo.jpeg" alt="logo delirio de cafe">
+            </div>
+
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="productos.html">Productos</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="equipo.html">Equipo</a>
+                <a href="java.html">Java</a>
+                <a href="basedatos.html">Base de Datos</a>
+            </nav>
+        </div>
+    </header>
+    <h2>Codigo de logica</h2>
+    <pre>
+        <code>
+            <div class="recuadro">
+                import java.sql.SQLOutput;
+    import java.util.Scanner;
+ 
+    public class Main {
+        static void main() {
+
+
+            Scanner leer = new Scanner(System.in);
+            int tipoCliente;
+            String nombre;
+            String nombreTipo;
+            double compra, totalPagar;
+            double  dcto1=0, dcto2=0, valorDcto1, valorDcto2 , totalDcto ;
+
+            System.out.println("...... TIENDA EN LÍNEA EL MEJOR PRECIO .....");
+            System.out.println("Tipo de Cliente");
+            System.out.println(" 1 Nuevo");
+            System.out.println(" 2 Frecuente");
+            System.out.println(" 3 VIP");
+            System.out.println();
+
+            System.out.print("opcion-->   ");
+            tipoCliente = leer.nextInt();
+            leer.nextLine(); // <-- Limpiar el boofer
+
+            System.out.print("Nombre del cliente: ");
+            nombre = leer.nextLine();
+
+            System.out.print("Valor de la compra: ");
+            compra = leer.nextFloat();
+
+            switch (tipoCliente) {
+                case 1:
+                    dcto1 = 5;
+                    nombreTipo="Nuevo";
+                    break;
+                case 2:
+                    dcto1 = 10;
+                    nombreTipo="Frecuente";
+                    break;
+                case 3:
+                    dcto1 = 15;
+                    nombreTipo="VIP";
+                    break;
+                default:
+                    System.out.println("Error al digitar tipo de cliente....");
+                    nombreTipo="Incorrecto";
+                    break;
+            }
+
+            if (compra >= 10000000) {
+                dcto2 = 15;
+            } else {
+                dcto2 = 5;
+            }
+
+            valorDcto1 = compra * dcto1 / 100;
+            valorDcto2 = compra * dcto2 / 100;
+            totalDcto = valorDcto1 + valorDcto2;
+            totalPagar = compra - totalDcto;
+            System.out.println(".....FACTURA DE COMPRA.....");
+            System.out.println("Nombre del cliente: " + nombre);
+            System.out.println("Tipo cliente: " + nombreTipo);
+            System.out.printf("Valor de la compra inicial: $%,.1f\n",  compra);
+            System.out.println("Porcentaje concedido por el tipo cliente: " + dcto1 +"%");
+            System.out.println("Valor descuento por tipo cliente:     " + valorDcto1);
+            System.out.println("Porcentaje concedido adicional: " + dcto2 + "%");
+            System.out.println("Valor descuento adicional: " +  valorDcto2 );
+            System.out.println("Total descuentos: " + totalDcto);
+            System.out.println("Total a pagar: " + totalPagar)
+            
+        </code>
+    </pre>
+    </div>
+    
+</body>
+<footer>
+    <p>Yenifer Palacio</p>
+    <p>©️ DeliriodeCafe@gmail.com</p>
+    <p>📱 312 621 7529</p>
+    <p>🎉Atrevete a disfrutar con nosotros!!</p>
+</footer>
+</html>
